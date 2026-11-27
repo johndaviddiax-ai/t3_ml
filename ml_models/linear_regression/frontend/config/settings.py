@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,12 +21,23 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-fmi#$(o2#y6h5&q7z(b&k(o#6ob7_a2u(=xe^8a0tmdosip_es'
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-fmi#$(o2#y6h5&q7z(b&k(o#6ob7_a2u(=xe^8a0tmdosip_es',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# En local es True; en Railway se define DEBUG=False
+DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 
-ALLOWED_HOSTS = []
+# Railway define RAILWAY_PUBLIC_DOMAIN automaticamente al generar el dominio
+RAILWAY_DOMAIN = os.environ.get('RAILWAY_PUBLIC_DOMAIN')
+
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+CSRF_TRUSTED_ORIGINS = []
+if RAILWAY_DOMAIN:
+    ALLOWED_HOSTS.append(RAILWAY_DOMAIN)
+    CSRF_TRUSTED_ORIGINS.append(f'https://{RAILWAY_DOMAIN}')
 
 
 # Application definition
@@ -42,6 +54,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -116,6 +129,11 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage'},
+}
 
 
 # Email
@@ -129,5 +147,5 @@ MAILERS = {
 
 
 # Backend FastAPI (uvicorn main:app --reload, puerto 8000)
-BACKEND_URL = 'http://127.0.0.1:8000/predict'
+BACKEND_URL = os.environ.get('BACKEND_URL', 'http://127.0.0.1:8000/predict')
 BACKEND_TIMEOUT = 8  # segundos
