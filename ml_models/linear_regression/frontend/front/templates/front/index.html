@@ -1,0 +1,49 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calcula el precio aproximado de un terreno en pesos colombianos (COP) a partir de sus metros cuadrados.">
+  <title>Estimador de precio de terrenos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{% static 'front/styles.css' %}">
+</head>
+<body>
+  <main class="contenido">
+    <h1>Estimador de precio de terrenos</h1>
+    <p class="intro">Escribe el área del terreno en metros cuadrados y obtén un valor aproximado en pesos colombianos.</p>
+
+    <section class="tarjeta" aria-label="Calculadora de precio">
+      <form method="post" action="{% url 'index' %}#resultado">
+        {% csrf_token %}
+        <label for="{{ form.area.id_for_label }}">{{ form.area.label }} (m²)</label>
+        {{ form.area }}
+        {% if form.area.errors %}
+          <p class="error" role="alert">{{ form.area.errors.0 }}</p>
+        {% endif %}
+        <button type="submit">Calcular precio</button>
+      </form>
+
+      <div id="resultado" aria-live="polite">
+        {% if precio %}
+          <div class="resultado">
+            <p class="etiqueta">Precio aproximado</p>
+            <p class="precio">$ {{ precio|floatformat:"0g" }} COP</p>
+            <p class="detalle">Para {{ area|floatformat:"-2g" }} m² · aprox. $ {{ por_m2|floatformat:"0g" }} COP por m²</p>
+          </div>
+        {% elif mensaje %}
+          <p class="error" role="alert">{{ mensaje }}</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <p class="nota">Estimación generada por un modelo de regresión lineal. No reemplaza un avalúo oficial.</p>
+  </main>
+
+  <footer class="pie">
+    <p><strong>John David Diaz Correa</strong></p>
+    <p>Ficha: 3494620</p>
+    <p>Programa: Análisis y Desarrollo de Software</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+:root {
+  --fondo: #eef2f0;
+  --texto: #1b2a33;
+  --suave: #4a5a64;
+  --marca: #12372f;
+  --borde: #c7d3cc;
+  --error: #a4262c;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.contenido {
+  flex: 1;
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.5rem, 6vw, 2.1rem);
+  line-height: 1.2;
+  color: var(--marca);
+}
+
+.intro { margin: 0 0 1.5rem; color: var(--suave); }
+
+.tarjeta {
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+label { display: block; margin-bottom: .4rem; font-weight: 600; }
+
+input {
+  width: 100%;
+  padding: .8rem 1rem;
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1.2rem;
+  color: var(--texto);
+}
+
+input:focus-visible, button:focus-visible {
+  outline: 3px solid #f2b705;
+  outline-offset: 2px;
+  border-color: var(--marca);
+}
+
+button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--marca);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover { background: #0c2a23; }
+
+.error { margin: .6rem 0 0; color: var(--error); font-weight: 600; }
+
+.resultado {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--borde);
+}
+
+.etiqueta { margin: 0; color: var(--suave); }
+
+.precio {
+  margin: .2rem 0;
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  font-weight: 800;
+  color: var(--marca);
+  overflow-wrap: anywhere;
+}
+
+.detalle { margin: 0; color: var(--suave); font-size: .95rem; }
+
+.nota { margin: 1rem 0 0; font-size: .85rem; color: var(--suave); }
+
+.pie {
+  padding: 1.25rem 1rem;
+  background: var(--marca);
+  color: #fff;
+  text-align: center;
+  font-size: .95rem;
+}
+
+.pie p { margin: .1rem 0; }
+
+@media (min-width: 40rem) {
+  .contenido { padding-top: 3.5rem; }
+  .tarjeta { padding: 2rem; }
+  .pie { display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem; }
+}
