@@ -17,8 +17,11 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include
+from django.views.generic import RedirectView
+from django.templatetags.static import static
 
 urlpatterns = [
+    path('favicon.ico', RedirectView.as_view(url=static('vision/img/favicon.svg'), permanent=True)),
     path('admin/', admin.site.urls),
     path('', include('vision.urls')),
 ]
