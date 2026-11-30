@@ -11,12 +11,12 @@ Repositorio con una colección de proyectos de **Machine Learning, Visión Artif
 
 | Recurso | Enlace |
 |---|---|
-| 📦 Repositorio en GitHub | `PEGAR_AQUÍ_LINK_DEL_REPOSITORIO` |
+| 📦 Repositorio en GitHub | https://github.com/johndaviddiax-ai/t3_ml |
 | 👁️ Visión artificial (Vercel) | https://computer-vision-john-api.vercel.app/ |
 | 👁️ Detección de rostros (cámara) | https://computer-vision-john-api.vercel.app/vision/ |
-| 🏡 Regresión lineal: frontend | `PEGAR_AQUÍ_LINK_SI_ESTÁ_DESPLEGADO` |
-| 🏡 Regresión lineal: API (FastAPI `/docs`) | `PEGAR_AQUÍ_LINK_SI_ESTÁ_DESPLEGADO` |
-| 💬 Chatbot de Telegram | `https://t.me/PEGAR_AQUÍ_USUARIO_DEL_BOT` |
+| 🏡 Regresión lineal: frontend | https://t3ml-production.up.railway.app/ |
+| 🏡 Regresión lineal: API (FastAPI `/docs`) | https://backend-production-deac2ace.up.railway.app/ |
+| 💬 Chatbot de Telegram | https://t.me/@Trecientosbot |
 
 ## 📑 Contenido
 
