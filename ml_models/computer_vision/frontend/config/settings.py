@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 # Middleware
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -111,6 +112,9 @@ STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+# Servir estáticos con WhiteNoise sin necesitar collectstatic
+WHITENOISE_USE_FINDERS = True
+
 
 # Correo electrónico
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
@@ -118,3 +122,15 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 # Tipo de clave primaria predeterminada
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# Logs a stdout (si no, con DEBUG=False Django NO imprime los errores 500)
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {'console': {'class': 'logging.StreamHandler'}},
+    'root': {'handlers': ['console'], 'level': 'INFO'},
+    'loggers': {
+        'django.request': {'handlers': ['console'], 'level': 'ERROR', 'propagate': False},
+    },
+}
