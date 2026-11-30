@@ -36,10 +36,7 @@ def detectar_rostros(request):
     try:
         if detector is None:
 
-            ruta = (
-                Path(settings.BASE_DIR).parent /
-                'haarcascade_frontalface_default.xml'
-            )
+            ruta = settings.BASE_DIR / 'haarcascade_frontalface_default.xml'
 
             print("2. Ruta del clasificador:", ruta)
             print("3. Existe el archivo:", ruta.exists())
