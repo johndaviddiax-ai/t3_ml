@@ -12,6 +12,7 @@ Repositorio con una colección de proyectos de **Machine Learning, Visión Artif
 | Recurso | Enlace |
 |---|---|
 | 📦 Repositorio en GitHub | https://github.com/johndaviddiax-ai/t3_ml |
+| 🌳 Random Forest: diagnóstico clínico | https://t3-ml3494620.streamlit.app/ |
 | 👁️ Visión artificial (Vercel) | https://computer-vision-john-api.vercel.app/ |
 | 👁️ Detección de rostros (cámara) | https://computer-vision-john-api.vercel.app/vision/ |
 | 🏡 Regresión lineal: frontend | https://t3ml-production.up.railway.app/ |
@@ -29,13 +30,12 @@ Repositorio con una colección de proyectos de **Machine Learning, Visión Artif
 - [5. Chatbot de Telegram](#5--chatbot-de-telegram)
 - [Despliegue en Vercel](#-despliegue-en-vercel)
 - [Problemas conocidos y soluciones](#-problemas-conocidos-y-soluciones)
-- [Aviso importante](#-aviso-importante)
 
 ---
 
 ## 📂 Estructura del repositorio
 
-```
+```text
 t3_ml/
 ├── data_load/                         # Cuadernos de carga de datos
 │   ├── 1.load_excel.ipynb
@@ -77,9 +77,9 @@ t3_ml/
 
 ## 🧰 Requisitos generales
 
-- **Python 3.12 o superior** (necesario para las versiones recientes de Django)
-- `pip` y, recomendado, un entorno virtual
-- Git
+- **Python 3.12 o superior** (necesario para las versiones recientes de Django).
+- `pip` y, recomendado, un entorno virtual.
+- Git.
 
 Crear y activar un entorno virtual:
 
@@ -143,6 +143,8 @@ python ml_models/random_forest/2.Entrenar_modelo.py
 streamlit run ml_models/random_forest/3.Predecir_enfermedad.py
 ```
 
+**Aplicación desplegada:** https://t3-ml3494620.streamlit.app/
+
 **Tecnologías:** scikit-learn, pandas, numpy, joblib, plotly, Streamlit.
 
 ---
@@ -153,7 +155,7 @@ Sistema de dos partes que estima el precio (en pesos colombianos) de una viviend
 
 ### Arquitectura
 
-```
+```text
 Usuario ──► Frontend (Django) ──► Backend (FastAPI) ──► Modelo (LinearRegression)
 ```
 
@@ -247,7 +249,7 @@ Abre `http://127.0.0.1:8000` y permite el acceso a la cámara.
 
 ### Dependencias (`requirements.txt`)
 
-```
+```text
 Django
 numpy
 opencv-python-headless==4.11.0.86
