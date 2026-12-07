@@ -13,7 +13,7 @@ Repositorio con una colección de proyectos de **Machine Learning, Visión Artif
 |---|---|
 | 📦 Repositorio en GitHub | https://github.com/johndaviddiax-ai/t3_ml |
 | 🌳 Random Forest: diagnóstico clínico | https://t3-ml3494620.streamlit.app/ |
-| 👁️ Visión artificial (Vercel) | https://computer-vision-john-api.vercel.app/ |
+| 👁️ Visión artificial (Vercel) | https://computer-vision-john-api.vercel.app?_vercel_share=l58G53EiRwOCpYoS0Nx9FC6EapvsTmhK |
 | 👁️ Detección de rostros (cámara) | https://computer-vision-john-api.vercel.app/vision/ |
 | 🏡 Regresión lineal: frontend | https://t3ml-production.up.railway.app/ |
 | 🏡 Regresión lineal: API (FastAPI `/docs`) | https://backend-production-deac2ace.up.railway.app/ |
